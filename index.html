@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="nl" data-theme="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="description" content="CLEAR — persoonlijke skincare-routine, voortgang en huiddagboek. Alle gegevens blijven op je apparaat." />
+    <meta name="theme-color" content="#111213" />
+    <meta name="color-scheme" content="dark light" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-title" content="CLEAR" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <meta name="format-detection" content="telephone=no" />
+    <meta name="referrer" content="no-referrer" />
+    <link rel="icon" href="/clear/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/clear/apple-touch-icon.png" />
+    <title>CLEAR</title>
+    <script>
+      // Thema vóór de eerste render toepassen (geen witte flits).
+      (function () {
+        try {
+          var s = JSON.parse(localStorage.getItem('clear.settings') || '{}');
+          var pref = s.theme || 'system';
+          var dark = pref === 'dark' || (pref === 'system' && matchMedia('(prefers-color-scheme: dark)').matches);
+          document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+          document.querySelector('meta[name="theme-color"]').setAttribute('content', dark ? '#111213' : '#f3f2ee');
+        } catch (e) {}
+      })();
+    </script>
+    <script type="module" crossorigin src="/clear/assets/index-BoGHVEXB.js"></script>
+    <link rel="modulepreload" crossorigin href="/clear/assets/rolldown-runtime-BLXQ4ufn.js">
+    <link rel="stylesheet" crossorigin href="/clear/assets/index-CyXBWSSG.css">
+  <link rel="manifest" href="/clear/manifest.webmanifest"></head>
+  <body>
+    <div id="root"></div>
+    <noscript>CLEAR heeft JavaScript nodig.</noscript>
+  </body>
+</html>
